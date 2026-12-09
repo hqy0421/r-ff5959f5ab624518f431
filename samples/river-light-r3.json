@@ -1,0 +1,568 @@
+{
+  "id": "river-light",
+  "name": "河岸灯影展",
+  "revision": 3,
+  "root": "cover",
+  "dictionary": [
+    {
+      "schema": "guide",
+      "field": "title",
+      "label": "本期刊名",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "guide",
+      "field": "intro",
+      "label": "本期导言",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "guide",
+      "field": "desk",
+      "label": "内部校对",
+      "kind": "text",
+      "visibility": "internal"
+    },
+    {
+      "schema": "guide",
+      "field": "credit",
+      "label": "编辑部署名",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "wing",
+      "field": "title",
+      "label": "展区",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "wing",
+      "field": "caption",
+      "label": "展区介绍",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "wing",
+      "field": "route",
+      "label": "筹备标签",
+      "kind": "text",
+      "visibility": "internal"
+    },
+    {
+      "schema": "work",
+      "field": "title",
+      "label": "展品名",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "note",
+      "label": "展签",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "units",
+      "label": "展出件数",
+      "kind": "number",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "seated",
+      "label": "设座",
+      "kind": "flag",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "materials",
+      "label": "制作材料",
+      "kind": "lines",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "studio",
+      "label": "创作署名",
+      "kind": "text",
+      "visibility": "public"
+    },
+    {
+      "schema": "work",
+      "field": "draft",
+      "label": "工作记录",
+      "kind": "text",
+      "visibility": "internal"
+    }
+  ],
+  "views": [
+    {
+      "id": "catalog-cover",
+      "schema": "guide",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        },
+        {
+          "field": "intro",
+          "as": "intro"
+        },
+        {
+          "field": "credit",
+          "as": "credit"
+        },
+        {
+          "field": "desk",
+          "as": "desk"
+        }
+      ],
+      "children": [
+        {
+          "slot": "wings",
+          "view": "catalog-wing",
+          "as": "sections",
+          "label": "展区"
+        }
+      ]
+    },
+    {
+      "id": "catalog-wing",
+      "schema": "wing",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        },
+        {
+          "field": "caption",
+          "as": "caption"
+        },
+        {
+          "field": "route",
+          "as": "route"
+        }
+      ],
+      "children": [
+        {
+          "slot": "works",
+          "view": "catalog-work",
+          "as": "works",
+          "label": "展品"
+        }
+      ]
+    },
+    {
+      "id": "catalog-work",
+      "schema": "work",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        },
+        {
+          "field": "note",
+          "as": "note"
+        },
+        {
+          "field": "units",
+          "as": "units"
+        },
+        {
+          "field": "seated",
+          "as": "seated"
+        },
+        {
+          "field": "materials",
+          "as": "materials"
+        },
+        {
+          "field": "studio",
+          "as": "studio"
+        },
+        {
+          "field": "draft",
+          "as": "draft"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "bulletin-cover",
+      "schema": "guide",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        },
+        {
+          "field": "intro",
+          "as": "intro"
+        }
+      ],
+      "children": [
+        {
+          "slot": "wings",
+          "view": "bulletin-wing",
+          "as": "sections",
+          "label": "展区"
+        }
+      ]
+    },
+    {
+      "id": "bulletin-wing",
+      "schema": "wing",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        }
+      ],
+      "children": [
+        {
+          "slot": "works",
+          "view": "bulletin-work",
+          "as": "works",
+          "label": "展品"
+        }
+      ]
+    },
+    {
+      "id": "bulletin-work",
+      "schema": "work",
+      "fields": [
+        {
+          "field": "title",
+          "as": "title"
+        },
+        {
+          "field": "note",
+          "as": "note"
+        }
+      ],
+      "children": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cover",
+      "schema": "guide",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "河岸灯影展",
+          "visibility": "public"
+        },
+        {
+          "field": "intro",
+          "value": "沿两处展区阅读制作手记的公开节选。",
+          "visibility": "public"
+        },
+        {
+          "field": "credit",
+          "value": "河岸校样室",
+          "visibility": "public"
+        },
+        {
+          "field": "desk",
+          "value": "内部记事 · 待商定纸色",
+          "visibility": "internal"
+        }
+      ],
+      "links": [
+        {
+          "slot": "wings",
+          "target": "west",
+          "visibility": "public"
+        },
+        {
+          "slot": "wings",
+          "target": "east",
+          "visibility": "public"
+        },
+        {
+          "slot": "wings",
+          "target": "study",
+          "visibility": "internal"
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "schema": "wing",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "水面",
+          "visibility": "public"
+        },
+        {
+          "field": "caption",
+          "value": "用回收玻璃记录水面清晨的颜色。",
+          "visibility": "public"
+        },
+        {
+          "field": "route",
+          "value": "内部记事 · 西侧筹备",
+          "visibility": "internal"
+        }
+      ],
+      "links": [
+        {
+          "slot": "works",
+          "target": "lantern",
+          "visibility": "public"
+        },
+        {
+          "slot": "works",
+          "target": "reeds",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "schema": "wing",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "岸边",
+          "visibility": "public"
+        },
+        {
+          "field": "caption",
+          "value": "沿着柳树排列的手作展签。",
+          "visibility": "public"
+        }
+      ],
+      "links": [
+        {
+          "slot": "works",
+          "target": "lantern",
+          "visibility": "public"
+        },
+        {
+          "slot": "works",
+          "target": "stone",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "schema": "wing",
+      "visibility": "internal",
+      "values": [
+        {
+          "field": "title",
+          "value": "资料准备室",
+          "visibility": "public"
+        },
+        {
+          "field": "caption",
+          "value": "待后续公开的场馆资料。",
+          "visibility": "public"
+        }
+      ],
+      "links": [
+        {
+          "slot": "works",
+          "target": "stone",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "schema": "work",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "玻璃风灯",
+          "visibility": "public"
+        },
+        {
+          "field": "note",
+          "value": "磨砂边缘在日光下发亮。",
+          "visibility": "public"
+        },
+        {
+          "field": "units",
+          "value": 0,
+          "visibility": "public"
+        },
+        {
+          "field": "seated",
+          "value": false,
+          "visibility": "public"
+        },
+        {
+          "field": "materials",
+          "value": [
+            "回收玻璃",
+            "棉线"
+          ],
+          "visibility": "public"
+        },
+        {
+          "field": "studio",
+          "value": "溪桥手工组",
+          "visibility": "public"
+        },
+        {
+          "field": "draft",
+          "value": "内部记事 · 纸灯入柜",
+          "visibility": "internal"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "reeds",
+      "schema": "work",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "苇影",
+          "visibility": "public"
+        },
+        {
+          "field": "note",
+          "value": "苇草剪影叠成三层。",
+          "visibility": "public"
+        },
+        {
+          "field": "units",
+          "value": 3,
+          "visibility": "public"
+        },
+        {
+          "field": "seated",
+          "value": true,
+          "visibility": "public"
+        },
+        {
+          "field": "studio",
+          "value": "芦岸工作室",
+          "visibility": "public"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "stone",
+      "schema": "work",
+      "visibility": "public",
+      "values": [
+        {
+          "field": "title",
+          "value": "河石拓片",
+          "visibility": "public"
+        },
+        {
+          "field": "note",
+          "value": "以浅灰色呈现石面纹理。",
+          "visibility": "unclassified"
+        },
+        {
+          "field": "units",
+          "value": 1,
+          "visibility": "public"
+        },
+        {
+          "field": "studio",
+          "value": "河线工坊",
+          "visibility": "public"
+        }
+      ],
+      "links": []
+    }
+  ],
+  "contracts": [
+    {
+      "id": "catalog",
+      "label": "河岸灯影展 · 展览图册",
+      "view": "catalog-cover",
+      "limits": {
+        "depth": 2,
+        "cells": 32
+      },
+      "requirements": [
+        {
+          "path": [
+            "title"
+          ],
+          "kind": "text",
+          "minimum": 1
+        },
+        {
+          "path": [
+            "sections",
+            "works",
+            "note"
+          ],
+          "kind": "text",
+          "minimum": 4
+        },
+        {
+          "path": [
+            "sections",
+            "works",
+            "units"
+          ],
+          "kind": "number",
+          "minimum": 4
+        }
+      ]
+    },
+    {
+      "id": "bulletin",
+      "label": "河岸灯影展 · 公开简报",
+      "view": "bulletin-cover",
+      "limits": {
+        "depth": 2,
+        "cells": 12
+      },
+      "requirements": [
+        {
+          "path": [
+            "title"
+          ],
+          "kind": "text",
+          "minimum": 1
+        },
+        {
+          "path": [
+            "sections",
+            "works",
+            "title"
+          ],
+          "kind": "text",
+          "minimum": 4
+        },
+        {
+          "path": [
+            "sections",
+            "works",
+            "note"
+          ],
+          "kind": "text",
+          "minimum": 4
+        }
+      ]
+    }
+  ]
+}

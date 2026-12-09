@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ea">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <title>展览通讯 · 发布校样室</title>
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#panel">前往校样</a>
+  <header>
+    <div>
+      <div class="imprint">展览通讯 / EDITIONS</div>
+      <h1>发布校样室</h1>
+    </div>
+    <label class="import">
+      导入底稿
+      <input type="file" accept=".json,application/json" id="import">
+    </label>
+  </header>
+  <main>
+    <div id="controls" class="controls"></div>
+    <nav id="navigation" aria-label="校样室"></nav>
+    <p id="messages" role="status" aria-live="polite"></p>
+    <div id="panel" tabindex="-1"></div>
+    <noscript>编辑校样需要 JavaScript。已签发的静态读者版可直接打开。</noscript>
+  </main>
+</body>
+</html>
