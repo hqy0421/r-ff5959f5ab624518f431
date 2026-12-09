@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { Edition } from '../catalog/edition.mjs';
 import { InputError, identifier, listAt, objectAt } from '../catalog/shape.mjs';
 import { composeDocument } from '../projection/compose.mjs';
+import { projectReaderDocument } from '../projection/range.mjs';
 import { Shelf, Conflict } from '../publication/shelf.mjs';
 
 export class Library {
@@ -33,7 +34,11 @@ export class Library {
       const shelf = Shelf.restore(editionId, contractId, now, row, revision => {
         const edition = library.get(editionId + '@' + revision);
         const contract = edition.contract(contractId);
-        return { contract, reference: composeDocument(edition, contract).document };
+        // 重启校验必须按签发时的读者投影重建参考件，否则区间版读者包
+        // 会与完整校样参考件的内容核对不一致。
+        const composed = composeDocument(edition, contract);
+        const reference = projectReaderDocument(composed.document, contract).document;
+        return { contract, reference };
       });
       library.#shelves.set(key, shelf);
     }

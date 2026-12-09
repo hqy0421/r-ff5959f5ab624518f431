@@ -2,6 +2,7 @@ import { mkdir, readFile, rmdir, stat, unlink, writeFile } from 'node:fs/promise
 import { join } from 'node:path';
 import { InputError } from '../catalog/shape.mjs';
 import { composeDocument } from '../projection/compose.mjs';
+import { projectReaderDocument } from '../projection/range.mjs';
 import { acceptPacket, assemblePacket } from './packet.mjs';
 import { inspectDelivery } from './delivery.mjs';
 import { decodeDocument } from './codec.mjs';
@@ -91,7 +92,8 @@ export async function auditDelivery(directory, reference) {
     if (checked.edition !== draft.id || checked.contract !== contract.id) {
       throw new InputError('handoff', '离线版不属于选定的底稿和合同');
     }
-    const planned = composeDocument(draft, contract).document;
+    const composed = composeDocument(draft, contract);
+    const planned = projectReaderDocument(composed.document, contract).document;
     acceptPacket(contract, planned, packet);
   }
   return {

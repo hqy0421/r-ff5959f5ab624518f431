@@ -526,6 +526,20 @@
           "kind": "number",
           "minimum": 4
         }
+      ],
+      "ranges": [
+        {
+          "path": [
+            "sections",
+            "works",
+            "units"
+          ],
+          "minimum": 2,
+          "label": "展区公开票值区间",
+          "key": "units-range",
+          "kind": "number",
+          "mode": "span"
+        }
       ]
     },
     {

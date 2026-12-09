@@ -1,9 +1,10 @@
 import { InputError } from '../catalog/shape.mjs';
 import { describeContract } from '../catalog/terms.mjs';
 import { describeViewTree } from '../catalog/views.mjs';
-import { evaluateContract } from '../contract/gate.mjs';
+import { ContractFailure, evaluateContract } from '../contract/gate.mjs';
 import { explainGaps } from '../contract/gaps.mjs';
 import { composeDocument } from '../projection/compose.mjs';
+import { buildReaderDocument } from '../projection/range.mjs';
 import { pageAt, pageOutline } from '../projection/walk.mjs';
 import { fingerprint } from '../publication/codec.mjs';
 import { assemblePacket, inspectPacket } from '../publication/packet.mjs';
@@ -14,15 +15,23 @@ import { Conflict } from '../publication/shelf.mjs';
 export function prepareEdition(library, key, contractId) {
   const edition = library.get(key);
   const contract = edition.contract(contractId);
+  // 编辑预检始终针对完整的公开组合校样：栏目计数、上限与合同供给条款
+  // 的口径不因读者区间投影而改变。
   const { document, journal } = composeDocument(edition, contract);
   const assessment = evaluateContract(contract, document);
-  const packet = assemblePacket(document);
-  const audit = inspectPacket(contract, document, packet);
+  // 读者文件是 layered 投影：受区间条款管辖的逐件票值被移除，
+  // 达到起刊数的展区只补一个小计区间单元格。
+  const readerState = buildReaderDocument(edition, contract, { document });
+  const reader = readerState.document;
+  const packet = assemblePacket(reader);
+  const audit = inspectPacket(contract, reader, packet);
   const shelf = library.shelf(edition, contract.id);
   const timeline = shelf.inspect();
   const token = fingerprint(key, contract.id, packet.digest, String(timeline.generation));
   return {
-    edition, contract, document, journal, assessment,
+    edition, contract, document, reader, journal, assessment,
+    ranges: readerState.plan,
+    rangePlan: readerState.plan, rangeReports: readerState.ranges,
     packet, audit, shelf, timeline, token
   };
 }
@@ -32,16 +41,20 @@ export function reviewEdition(library, key, contractId) {
   const previous = state.timeline.current;
   const difference = previous === null
     ? null
-    : compareDocuments(state.shelf.read(previous).document, state.document);
+    : compareDocuments(state.shelf.read(previous).document, state.reader);
   const current = state.timeline.issues.find(issue => issue.number === previous);
   return {
     edition: state.edition.summary(),
     contract: describeContract(state.contract),
     layout: describeViewTree(state.edition, state.contract.view),
     assessment: state.assessment,
+    ranges: state.rangePlan,
+    rangeReports: state.rangeReports,
+    reader: state.reader,
     gaps: explainGaps(state.assessment, state.journal),
     journal: state.journal,
     outline: pageOutline(state.document),
+    readerOutline: pageOutline(state.reader),
     packet: {
       digest: state.packet.digest,
       sizes: state.packet.sizes,
@@ -59,8 +72,13 @@ export function issueEdition(library, key, contractId, token) {
   if (token !== state.token) {
     throw new Conflict('待签版与最近一次预检不一致');
   }
+  // 签发闸门仍以完整公开校样的合同核对为准；区间投影只改变交付文件，
+  // 不能用区间替代合同另行要求的展品明细条款。
+  if (!state.assessment.eligible) {
+    throw new ContractFailure(state.assessment);
+  }
   return library.shelf(state.edition, state.contract.id, true).issue(
-    state.edition, state.contract, state.document,
+    state.edition, state.contract, state.reader,
     state.packet, state.timeline.generation
   );
 }

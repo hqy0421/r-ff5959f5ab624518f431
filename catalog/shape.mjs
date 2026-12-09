@@ -64,7 +64,7 @@ export function permissionAt(value, location) {
 }
 
 export function kindAt(value, location) {
-  return memberAt(value, ['text', 'number', 'flag', 'lines'], location);
+  return memberAt(value, ['text', 'number', 'flag', 'lines', 'range'], location);
 }
 
 export function readRows(value, location, reader, limit) {

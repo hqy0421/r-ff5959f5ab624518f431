@@ -76,6 +76,7 @@ function condensed(review) {
     contract: review.contract.id,
     eligible: review.assessment.eligible,
     checks: review.assessment.checks,
+    ranges: review.ranges,
     gaps: review.gaps,
     files: review.packet,
     current: review.timeline.current

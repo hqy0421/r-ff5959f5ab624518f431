@@ -181,6 +181,22 @@ try {
   assert.ok(dashboard.resources.some(entry => entry.path === '/api/review' && entry.bytes > 0));
   assert.ok(dashboard.resources.some(entry => entry.path === '/app.mjs' && entry.endMs >= entry.startMs));
 
+  const rangeCard = await evaluate(`
+    (() => {
+      const text = document.querySelector('#panel').innerText;
+      return {
+        heading: text.includes('展区公开票值区间'),
+        threshold: text.includes('起刊 2 件独立展品'),
+        west: text.includes('水面') && text.includes('0–3'),
+        east: text.includes('岸边') && text.includes('0–1'),
+        publishedBadges: (text.match(/刊出区间/g) || []).length
+      };
+    })()
+  `);
+  assert.deepEqual(rangeCard, {
+    heading: true, threshold: true, west: true, east: true, publishedBadges: 3
+  });
+
   await click('#tab-pages');
   await waitDom('document.querySelector("#panel").textContent.includes("河岸校样室")', '公开封面');
   await selection('页位', 'sections@0/works@0');
@@ -242,6 +258,11 @@ try {
       return {
         issuedNote: document.body.innerText.includes('石面纹理'),
         publishedEntries: document.querySelectorAll('[data-column]').length,
+        rangeColumns: document.querySelectorAll('[data-column="units-range"]').length,
+        unitColumns: document.querySelectorAll('[data-column="units"]').length,
+        intervalWest: document.body.innerText.includes('0–3'),
+        intervalEast: document.body.innerText.includes('0–1'),
+        rangeLabel: document.body.innerText.includes('展区公开票值区间'),
         internalMarker: html.includes('内部记事') || html.includes('资料准备室'),
         scriptElements: document.scripts.length,
         resources: performance.getEntriesByType('resource').map(e => new URL(e.name).pathname),
@@ -253,7 +274,12 @@ try {
     })()
   `);
   assert.equal(reader.issuedNote, true);
-  assert.equal(reader.publishedEntries, 28);
+  assert.equal(reader.publishedEntries, 26);
+  assert.equal(reader.rangeColumns, 2);
+  assert.equal(reader.unitColumns, 0);
+  assert.equal(reader.intervalWest, true);
+  assert.equal(reader.intervalEast, true);
+  assert.equal(reader.rangeLabel, true);
   assert.equal(reader.internalMarker, false);
   assert.equal(reader.scriptElements, 0);
   assert.ok(reader.documentBytes > 0);

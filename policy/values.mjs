@@ -44,9 +44,26 @@ export function inspectValue(kind, input) {
       }
       return { ok: true, value };
     }
+    case 'range': {
+      if (!Array.isArray(input) || input.length !== 2) {
+        return { ok: false, reason: 'type' };
+      }
+      const [low, high] = input;
+      if (!Number.isFinite(low) || !Number.isFinite(high) || low > high) {
+        return { ok: false, reason: 'type' };
+      }
+      return {
+        ok: true,
+        value: [Object.is(low, -0) ? 0 : low, Object.is(high, -0) ? 0 : high]
+      };
+    }
     default:
       return { ok: false, reason: 'type' };
   }
+}
+
+export function formatRange(value) {
+  return value[0] + '–' + value[1];
 }
 
 export function textValue(cell) {
@@ -55,6 +72,9 @@ export function textValue(cell) {
   }
   if (cell.kind === 'lines') {
     return cell.value.join(' · ');
+  }
+  if (cell.kind === 'range') {
+    return formatRange(cell.value);
   }
   return String(cell.value);
 }

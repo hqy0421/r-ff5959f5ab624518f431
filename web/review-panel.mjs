@@ -56,6 +56,37 @@ function packetInfo(review) {
   return section;
 }
 
+function rangeInfo(review) {
+  const section = element('section', 'card');
+  section.append(heading(3, '展区公开票值区间'));
+  const clauses = review.ranges ?? [];
+  if (!clauses.length) {
+    section.append(paragraph('本合同未约定展区票值区间，读者文件照常交付逐件票值栏目。', 'empty'));
+    return section;
+  }
+  for (const clause of clauses) {
+    section.append(heading(4, clause.label + '（起刊 ' + clause.minimum + ' 件独立展品）'));
+    const rows = (clause.wings ?? []).map(wing => [
+      wing.wingTitle,
+      wing.count,
+      (wing.values ?? []).join('、') || '—',
+      wing.published && wing.interval ? wing.interval[0] + '–' + wing.interval[1] : '未刊出',
+      statusBadge(wing.published, '刊出区间', '未达起刊数')
+    ]);
+    section.append(table(
+      ['展区', '独立展品数', '获准公开票值', '刊出区间', '结论'],
+      rows,
+      '该条款视图下没有可核算的公开展区。'
+    ));
+    section.append(paragraph(
+      '同件展品在同一展区重复陈列只贡献一次；零票同样计为一份供给。' +
+      '读者文件只交付本区区间，参加计算的逐件票值不随刊，区间也不替代合同要求的展品明细。',
+      'muted'
+    ));
+  }
+  return section;
+}
+
 function columnInfo(review) {
   const section = element('section', 'card');
   section.append(heading(3, '实收栏目'));
@@ -74,6 +105,7 @@ export function renderReview(review, selection) {
   panel.append(
     overview(review, selection),
     checkTable(review),
+    rangeInfo(review),
     columnInfo(review),
     packetInfo(review)
   );

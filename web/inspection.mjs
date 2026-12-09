@@ -81,6 +81,8 @@ function previewCells(page) {
       value = list;
     } else if (cell.kind === 'flag') {
       value = cell.value ? '是' : '否';
+    } else if (cell.kind === 'range') {
+      value = cell.value[0] + '–' + cell.value[1];
     }
     return [cell.label, value];
   });

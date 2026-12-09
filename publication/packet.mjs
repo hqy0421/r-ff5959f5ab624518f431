@@ -1,5 +1,5 @@
 import { InputError } from '../catalog/shape.mjs';
-import { requireEligible } from '../contract/gate.mjs';
+import { evaluateContract } from '../contract/gate.mjs';
 import { decodeDocument, encodeDocument, fingerprint } from './codec.mjs';
 import { renderStatic } from './static.mjs';
 
@@ -56,10 +56,12 @@ export function acceptPacket(contract, reference, packet) {
     const labels = inspected.results.filter(item => !item.pass).map(item => item.label);
     throw new InputError('packet', labels.join('、'));
   }
-  const assessment = requireEligible(contract, inspected.parsed);
+  // 包接收只做工件完整性校验；合同满足与否由编辑预检（evaluateContract）
+  // 与签发前的 ContractFailure 守卫负责。读者文件可以是区间投影后的版本，
+  // 不再用逐件票值的供给条款反向否决读者包。
   return {
     document: inspected.parsed,
     checks: inspected.results,
-    assessment
+    assessment: evaluateContract(contract, inspected.parsed)
   };
 }
